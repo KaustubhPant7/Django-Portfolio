@@ -18,7 +18,9 @@ if ENVIRONMENT == "development":
 else:
     DEBUG = False
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0", "*"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0", "django-portfolio-2aff.onrender.com"]
+
+CSRF_TRUSTED_ORGINS = ['https://django-portfolio-2aff.onrender.com']
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -26,9 +28,9 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "django.contrib.staticfiles",
     "cloudinary_storage",
     "cloudinary",
-    "django.contrib.staticfiles",
     "core",
     "level1",
     "level2",
