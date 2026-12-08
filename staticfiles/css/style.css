@@ -1,0 +1,2517 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/*
+  style.css — Portfolio styles
+  ─────────────────────────────────────────────
+  Colour system: one accent (#1ea0ff blue).
+  Everything else is white/black at varying opacity.
+  Only exception: --live (teal-green) for the "Active" internship badge.
+
+  Sections:
+    1. Variables
+    2. Reset + Base
+    3. Layout
+    4. Hero card + header
+    5. Sections: About / Projects / Contact
+    6. Level sidebar
+    7. Theme toggle
+    8. Light mode
+    9. Responsive
+*/
+
+
+/* ─────────────────────────────────────────────
+   1. VARIABLES
+   ───────────────────────────────────────────── */
+:root {
+  /* Colours */
+  --card:          rgba(28, 31, 38, 0.96);
+  --card-border:   #10b981;
+  --grid-line:     rgba(255,255,255,0.055);
+  --text:          rgba(255,255,255,0.92);
+  --muted:         rgba(255,255,255,0.55);
+  --faint:         rgba(255,255,255,0.30);
+  --pill-border:   rgba(255,255,255,0.22);
+  --pill-divider:  rgba(255,255,255,0.12);
+  --accent:        #10b981;
+  --accent-mid:    rgba(16,185,129,0.55);
+  --accent-glow:   rgba(16,185,129,0.16);
+  --accent-soft:   rgba(16,185,129,0.10);
+  --accent-xsoft:  rgba(16,185,129,0.05);
+  --accent-border: rgba(16,185,129,0.28);
+  --surface:       rgba(255,255,255,0.038);
+  --surface-hover: rgba(255,255,255,0.065);
+  --border-soft:   rgba(255,255,255,0.075);
+
+  /* Live/active status — only used for the internship "Active" badge */
+  --live:        #3ecf8e;
+  --live-soft:   rgba(62,207,142,0.12);
+  --live-border: rgba(62,207,142,0.28);
+
+  /* Layout */
+  --radius:    12px;
+  --radius-sm: 8px;
+
+  /* Sidebar */
+  --sidebar-tab-w:   72px;
+  --sidebar-panel-w: 310px;
+  --sidebar-w:       calc(var(--sidebar-tab-w) + var(--sidebar-panel-w));
+}
+
+
+/* ─────────────────────────────────────────────
+   2. RESET + BASE
+   ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 650px at 70% 50%, rgba(30,160,255,0.07), transparent 65%),
+    radial-gradient(800px 550px at 15% 25%,  rgba(255,255,255,0.04), transparent 60%),
+    repeating-linear-gradient(0deg,  var(--grid-line) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 72px),
+    linear-gradient(180deg, #0d1017, #181c23 60%, #101318);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 24px) clamp(10px, 3vw, 32px);
+}
+
+
+/* ─────────────────────────────────────────────
+   3. LAYOUT  [sidebar | hero card]
+   ───────────────────────────────────────────── */
+.layout {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1500px;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.page {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+
+/* ─────────────────────────────────────────────
+   4. HERO CARD + HEADER
+   ───────────────────────────────────────────── */
+.hero-card {
+  width: 100%;
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px rgba(30,160,255,0.07),
+    0 0 40px rgba(30,160,255,0.09),
+    0 24px 64px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(16px, 3vh, 48px) clamp(16px, 4vw, 64px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top-edge accent glow line */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(30,160,255,0.45), transparent);
+  pointer-events: none;
+}
+
+/* Spacers: grow equally on Home to vertically centre the header;
+   collapse when .has-content is toggled by JS on other pages */
+.hero-spacer,
+.hero-spacer-bottom {
+  flex-grow: 1;
+  transition: flex-grow 0.5s ease, max-height 0.5s ease;
+  max-height: 9999px;
+}
+.hero-card.has-content .hero-spacer,
+.hero-card.has-content .hero-spacer-bottom {
+  flex-grow: 0;
+  max-height: 0;
+}
+
+.hero-header {
+  text-align: center;
+  width: 100%;
+  max-width: 680px;
+  flex-shrink: 0;
+  padding-top: clamp(32px, 4vh, 48px);
+}
+
+.name {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3.2vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #fff 40%, var(--accent-mid));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  margin: 0;
+  font-size: clamp(14px, 1.4vw, 19px);
+  color: var(--muted);
+  letter-spacing: 0.2px;
+}
+
+/* Pill nav */
+.pill-nav {
+  margin: clamp(14px, 2.5vh, 32px) auto 0;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--pill-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(4px);
+}
+
+.pill-nav a {
+  display: inline-block;
+  padding: 11px 26px;
+  font-size: 16px;
+  color: rgba(255,255,255,0.68);
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.pill-nav a + a            { border-left: 1px solid var(--pill-divider); }
+.pill-nav a:hover,
+.pill-nav a:focus-visible  { background: var(--surface-hover); color: #fff; outline: none; }
+.pill-nav a.active         { background: var(--accent); color: #fff; font-weight: 500; }
+
+/* Section divider — invisible on Home, fades in on sub-pages */
+.section-divider {
+  width: 100%;
+  max-width: 720px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+  margin: clamp(12px, 2vh, 28px) 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  flex-shrink: 0;
+}
+.hero-card.has-content .section-divider { opacity: 1; }
+
+/* Scrollable content area (replaced by {% block content %} in Django) */
+.main-content {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  overflow-y: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-border) transparent;
+}
+.main-content::-webkit-scrollbar       { width: 4px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--accent-border); border-radius: 4px; }
+
+
+/* ─────────────────────────────────────────────
+   5. SECTIONS
+   ───────────────────────────────────────────── */
+
+/* Shared section heading */
+.section-title { margin: 0 0 5px; font-size: clamp(20px, 2vw, 26px); font-weight: 600; }
+.section-sub   { margin: 0; font-size: clamp(14px, 1.2vw, 16px); color: var(--muted); }
+
+/* ── About ── */
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.about-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+}
+
+.profile-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  overflow: hidden;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.profile-circle img              { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-circle .profile-initials { display: none; font-size: 28px; font-weight: 600; color: var(--accent); }
+.profile-circle.no-photo .profile-initials { display: block; }
+
+.about-profile-info { display: flex; flex-direction: column; gap: 3px; }
+.profile-name    { font-size: 20px; font-weight: 600; color: var(--text); margin: 0; }
+.profile-role    { font-size: 14px; font-weight: 500; color: var(--accent); margin: 0; }
+.profile-tagline { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+.about-cards { display: flex; flex-direction: column; gap: 10px; }
+
+.about-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.about-card:hover { border-color: var(--accent-border); background: var(--accent-xsoft); }
+
+.about-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.about-card-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.about-card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0;
+}
+.about-card-body { font-size: 15px; color: var(--muted); line-height: 1.72; margin: 0; }
+
+/* ─────────────────────────────────────────────
+   PROJECT CARDS (new design)
+   ───────────────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.pcard {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  position: relative;
+  overflow: hidden;
+}
+.pcard:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25), 0 0 0 1px var(--accent-border);
+  transform: translateY(-2px);
+}
+
+/* ── Header ── */
+.pcard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pcard-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  flex: 1;
+}
+
+.pcard-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pcard-status--live {
+  background: rgba(16,185,129,0.12);
+  color: #10b981;
+  border: 1px solid rgba(16,185,129,0.3);
+}
+.pcard-status--live i:first-child {
+  font-size: 7px;
+  animation: pulse 2s ease-in-out infinite;
+}
+.pcard-status--completed {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.pcard-status--wip {
+  background: rgba(245,158,11,0.12);
+  color: #f59e0b;
+  border: 1px solid rgba(245,158,11,0.3);
+}
+.pcard-status--coming-soon {
+  background: var(--surface-hover);
+  color: var(--muted);
+  border: 1px solid var(--border-soft);
+}
+
+/* ── Image slider ── */
+.pcard-slider {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: rgba(0,0,0,0.3);
+}
+
+.pcard-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 400ms cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+
+.pcard-slide {
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+.pcard-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pcard-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  transition: background 150ms ease;
+  z-index: 2;
+}
+.pcard-slider-btn:hover { background: rgba(0,0,0,0.80); }
+.pcard-slider-btn--prev { left: 8px; }
+.pcard-slider-btn--next { right: 8px; }
+
+.pcard-slider-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+.pcard-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transition: background 200ms ease, transform 200ms ease;
+  cursor: pointer;
+}
+.pcard-dot.active {
+  background: #fff;
+  transform: scale(1.3);
+}
+
+/* ── Summary ── */
+.pcard-summary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── Tech tags ── */
+.pcard-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Footer ── */
+.pcard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.pcard-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pcard-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+.pcard-btn--github {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  color: var(--muted);
+}
+.pcard-btn--github:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.pcard-btn--live {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+.pcard-btn--live:hover {
+  background: rgba(30,160,255,0.18);
+  border-color: var(--accent);
+}
+
+.pcard-level-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+/* Level 2 overrides */
+body[data-active-level="2"] .pcard:hover {
+  border-color: var(--l2-accent-border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25), 0 0 0 1px var(--l2-accent-border);
+}
+body[data-active-level="2"] .pcard-status--completed {
+  background: var(--l2-accent-soft);
+  color: var(--l2-accent);
+  border-color: var(--l2-accent-border);
+}
+body[data-active-level="2"] .pcard-btn--github:hover {
+  border-color: var(--l2-accent-border);
+  color: var(--l2-accent);
+}
+body[data-active-level="2"] .pcard-btn--live {
+  background: var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+  color: var(--l2-accent);
+}
+body[data-active-level="2"] .pcard-btn--live:hover {
+  background: var(--l2-accent-glow);
+  border-color: var(--l2-accent);
+}
+body[data-active-level="2"] .pcard-level-badge {
+  border-color: var(--l2-accent-border);
+  background: var(--l2-accent-soft);
+  color: var(--l2-accent);
+}
+
+@media (max-width: 768px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Contact ── */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  width: 100%;
+  max-width: 460px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 200ms ease, background 200ms ease, transform 150ms ease;
+}
+.contact-row:hover { border-color: var(--accent); background: var(--accent-xsoft); transform: translateX(3px); }
+
+.contact-icon  { font-size: 18px; width: 26px; text-align: center; color: var(--accent); flex-shrink: 0; }
+.contact-label { font-size: 16px; font-weight: 500; }
+.contact-value {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+
+/* ─────────────────────────────────────────────
+   6. LEVEL SIDEBAR
+   ───────────────────────────────────────────── */
+/* Wrapper around the level section — stretch it to the hero card height so
+   the panel runs all the way down instead of stopping at its content. */
+.level-sidebar {
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.level-section {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  /* Let the sidebar match the hero card height instead of growing with
+     its own content and overflowing the viewport. */
+  min-height: 0;
+}
+
+/* Tab strip */
+.level-tabs {
+  width: var(--sidebar-tab-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.level-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 8px;
+  background: rgba(18, 21, 28, 0.80);
+  border: 1.5px solid var(--border-soft);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.level-tab:hover  { background: rgba(28,31,38,0.92); color: var(--muted); }
+.level-tab.active {
+  background: rgba(28, 31, 38, 0.96);
+  border-color: var(--accent);
+  border-right: none;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  margin-right: -1.5px;
+}
+
+/* Locked tab (3rd) — no accent colour */
+.level-tab:nth-child(3)        { color: rgba(255,255,255,0.25); }
+.level-tab:nth-child(3).active { border-color: var(--border-soft); color: var(--faint); }
+
+.level-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.level-tab:nth-child(3) .level-badge {
+  background: var(--surface);
+  color: var(--faint);
+  border-color: var(--border-soft);
+}
+
+.level-tab-label { font-size: 11px; color: inherit; white-space: nowrap; }
+
+/* Panel */
+.level-panel {
+  display: none;
+  position: relative;
+  flex: 1;
+  /* Allow the panel to shrink to the layout height and scroll its own
+     content instead of stretching the whole sidebar past the viewport. */
+  min-height: 0;
+  background: rgba(28, 31, 38, 0.96);
+  border: 1.5px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 18px 20px;
+  overflow-y: auto;
+  animation: panelFadeIn 0.25s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-border) transparent;
+  box-shadow: 0 0 30px rgba(30,160,255,0.05), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.level-panel::-webkit-scrollbar       { width: 3px; }
+.level-panel::-webkit-scrollbar-thumb { background: var(--accent-border); border-radius: 3px; }
+.level-panel.active                   { display: flex; flex-direction: column; }
+.level-panel[hidden]                  { display: none !important; }
+.level-panel.blurred                  { border-color: var(--border-soft); }
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.level-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.level-icon  { font-size: 16px; width: 22px; text-align: center; color: var(--muted); margin-top: 2px; flex-shrink: 0; }
+.level-title { margin: 0 0 3px; font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.3; padding-right: 70px; }
+.level-desc  { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Status pill — pinned to top-right of the header block */
+.level-header > .level-status-pill {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.level-action-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.level-action-btn:hover { background: rgba(30,160,255,0.18); border-color: var(--accent); }
+
+/* Skill grid */
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+.skill-item.done     { background: var(--accent-soft);          border-color: var(--accent-border); }
+.skill-item.done .skill-dot { background: var(--accent); box-shadow: 0 0 5px rgba(30,160,255,0.5); }
+
+.skill-item.learning { background: rgba(30,160,255,0.06);       border-color: rgba(30,160,255,0.18); }
+.skill-item.learning .skill-dot { background: var(--accent-mid); box-shadow: 0 0 5px rgba(30,160,255,0.3); }
+
+.skill-item.planned  { background: var(--surface);              border-color: var(--border-soft); color: var(--muted); }
+.skill-item.planned .skill-dot { background: var(--faint); }
+
+.skill-item.future   { background: rgba(255,255,255,0.02);      border-color: rgba(255,255,255,0.05); color: rgba(255,255,255,0.30); }
+.skill-item.future .skill-dot { background: rgba(255,255,255,0.15); }
+
+/* Level 1 status + bio + internship */
+.level-status-block {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.level-status-row { display: flex; align-items: center; gap: 8px; }
+.status-dot       { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.status-dot--active {
+  background: var(--live);
+  box-shadow: 0 0 6px rgba(62,207,142,0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 6px  rgba(62,207,142,0.5); }
+  50%       { opacity: 0.6; box-shadow: 0 0 10px rgba(62,207,142,0.7); }
+}
+
+.status-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.level-bio {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-left: 2px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.level-intern-card {
+  background: var(--accent-xsoft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.intern-card-top { display: flex; align-items: flex-start; gap: 10px; }
+.intern-icon     { font-size: 15px; width: 22px; text-align: center; color: var(--muted); margin-top: 2px; flex-shrink: 0; }
+.intern-company  { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 3px; line-height: 1.3; }
+.intern-role     { font-size: 13px; color: var(--accent); margin: 0; }
+
+/* Green only here — "Active" is a real live status signal */
+.intern-badge {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--live-soft);
+  color: var(--live);
+  border: 1px solid var(--live-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.intern-note { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
+
+/* Finished experience badge (grey) — "active" keeps the green .intern-badge look */
+.intern-badge--finished {
+  background: var(--surface);
+  border-color: var(--border-soft);
+  color: var(--muted);
+}
+
+/* Status pill shown next to the level heading */
+.level-status-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.level-status-pill--previous {
+  border-color: var(--border-soft);
+  background: var(--surface);
+  color: var(--muted);
+}
+.level-status-pill--future {
+  border-color: var(--border-soft);
+  background: transparent;
+  color: var(--faint);
+}
+
+/* Tagline inside the sidebar status block (small label above the intro) */
+.level-status-block .level-tagline {
+  margin: 0;
+  padding: 0 22px 0 0; /* leave room for the modal expand hint */
+  border: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.status-dot--muted { background: var(--faint); }
+
+/* Locked panel */
+.level-panel.blurred .level-header,
+.level-panel.blurred .skill-grid { filter: blur(5px); user-select: none; pointer-events: none; }
+
+.locked-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+
+/* ─────────────────────────────────────────────
+   7. HERO CORNER ACTIONS (Docs + Resume + Theme toggle)
+   ───────────────────────────────────────────── */
+.hero-corner-actions {
+  position: absolute;
+  top: clamp(10px, 2vh, 20px);
+  right: clamp(12px, 3vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+.theme-toggle:hover { background: var(--surface-hover); border-color: var(--accent); color: var(--accent); transform: rotate(15deg); }
+
+/* Show sun in dark mode, moon in light mode */
+body:not(.light) #theme-icon-sun  { display: block; }
+body:not(.light) #theme-icon-moon { display: none;  }
+body.light       #theme-icon-sun  { display: none;  }
+body.light       #theme-icon-moon { display: block; }
+
+
+/* ─────────────────────────────────────────────
+   8. LIGHT MODE
+   Overrides CSS vars — no extra rules needed
+   for most components since they all use vars.
+   ───────────────────────────────────────────── */
+body.light {
+  --card:          #ffffff;
+  --card-border:   #059669;
+  --grid-line:     rgba(0,0,0,0.055);
+  --text:          #0d1420;
+  --muted:         #3a4a60;
+  --faint:         #7a8a9a;
+  --pill-border:   rgba(0,0,0,0.18);
+  --pill-divider:  rgba(0,0,0,0.10);
+  --accent:        #059669;
+  --accent-mid:    rgba(5,150,105,0.65);
+  --accent-glow:   rgba(5,150,105,0.14);
+  --accent-soft:   rgba(5,150,105,0.10);
+  --accent-xsoft:  rgba(5,150,105,0.05);
+  --accent-border: rgba(5,150,105,0.28);
+  --surface:       rgba(0,0,0,0.04);
+  --surface-hover: rgba(0,0,0,0.07);
+  --border-soft:   rgba(0,0,0,0.10);
+
+  background:
+    radial-gradient(1100px 650px at 70% 50%, rgba(15,127,212,0.06), transparent 65%),
+    radial-gradient(800px 550px at 15% 25%,  rgba(0,0,0,0.025), transparent 60%),
+    repeating-linear-gradient(0deg,  var(--grid-line) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 72px),
+    linear-gradient(180deg, #dde3ed, #e8edf5 60%, #d8dfe9);
+  color: var(--text);
+}
+
+/* Rules that can't be handled by var() overrides alone */
+body.light .hero-card {
+  box-shadow:
+    0 0 0 1px rgba(26,143,223,0.09),
+    0 4px 24px rgba(0,0,0,0.09),
+    0 12px 40px rgba(0,0,0,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.85);
+}
+body.light .hero-card::before {
+  background: linear-gradient(90deg, transparent, rgba(26,143,223,0.30), transparent);
+}
+body.light .name {
+  background: linear-gradient(135deg, #0a1220 40%, #1a8fdf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+body.light .pill-nav         { background: rgba(255,255,255,0.55); }
+body.light .pill-nav a       { color: rgba(12,18,28,0.65); }
+body.light .pill-nav a:hover,
+body.light .pill-nav a:focus-visible { background: rgba(0,0,0,0.045); color: rgba(12,18,28,0.92); }
+body.light .pill-nav a.active        { background: var(--accent); color: #fff; }
+body.light .section-divider  { background: linear-gradient(90deg, transparent, rgba(0,0,0,0.09), transparent); }
+
+body.light .level-tab        { background: rgba(220,228,240,0.75); }
+body.light .level-tab:hover  { background: rgba(200,214,232,0.88); }
+body.light .level-tab.active { background: rgba(255,255,255,0.94); }
+body.light .level-tab:nth-child(3) { color: rgba(12,18,28,0.22); }
+
+body.light .level-panel {
+  background: rgba(255,255,255,0.94);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+
+
+
+/* ─────────────────────────────────────────────
+   9. RESPONSIVE
+   ───────────────────────────────────────────── */
+
+/* Tablet — narrow sidebar */
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-tab-w:   64px;
+    --sidebar-panel-w: 260px;
+  }
+}
+
+/* Mobile — sidebar moves to bottom as horizontal strip */
+@media (max-width: 768px) {
+  html, body  { height: auto; overflow: auto; }
+  body        { padding: 10px; flex-direction: column; }
+  .layout     { flex-direction: column; gap: 8px; min-height: 100vh; }
+  .page       { flex: none; }
+
+  .hero-card    { border-radius: var(--radius-sm); padding: 20px 16px; min-height: 60vh; overflow: visible; }
+  .main-content { overflow-y: visible; flex: none; }
+
+  /* Sidebar flips to column: tabs on top, panel below */
+  .level-section { width: 100%; flex-direction: column; }
+  .level-tabs    { width: 100%; flex-direction: row; gap: 6px; padding-top: 0; }
+
+  .level-tab {
+    flex: 1;
+    flex-direction: row;
+    padding: 11px 10px;
+    border-radius: 8px 8px 0 0;
+    border: 1.5px solid var(--border-soft);
+    border-bottom: none;
+    border-right: 1.5px solid var(--border-soft);
+    gap: 7px;
+    font-size: 13px;
+  }
+  .level-tab.active {
+    border-color: var(--accent);
+    border-bottom: none;
+    border-right: 1.5px solid var(--accent);
+    margin-right: 0;
+    margin-bottom: -1.5px;
+    z-index: 1;
+  }
+  .level-tab:nth-child(3).active { border-color: var(--border-soft); border-right: 1.5px solid var(--border-soft); }
+
+  .level-tab-label { display: inline; font-size: 12px; }
+  .level-badge     { font-size: 10px; }
+
+  .level-panel    { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+  .level-panel.active { display: block; }
+  .locked-overlay { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+
+  .skill-grid       { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .level-action-btn { font-size: 13px; padding: 7px 13px; }
+  .projects-grid    { grid-template-columns: 1fr; }
+  .contact-value    { max-width: 140px; }
+
+  .pill-nav   { border: none; background: transparent; flex-wrap: wrap; justify-content: center; backdrop-filter: none; gap: 6px; }
+  .pill-nav a { border: 1px solid var(--pill-border); border-radius: var(--radius-sm); padding: 9px 15px; background: rgba(0,0,0,0.12); font-size: 14px; }
+  .pill-nav a + a   { border-left: 1px solid var(--pill-border); }
+  .pill-nav a.active{ border-color: var(--accent); background: var(--accent); }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+  .skill-grid      { grid-template-columns: 1fr 1fr; }
+  .contact-value   { display: none; }
+  .level-tab-label { display: none; }
+}
+
+
+/* ─────────────────────────────────────────────
+   THEME TRANSITION
+   Applied always (dark↔light) so the swap is smooth in both directions.
+   .theme-toggle is excluded — it has its own transition with transform.
+   ───────────────────────────────────────────── */
+.hero-card, .level-panel, .level-tab,
+.about-card, .about-profile-banner, .project-card, .contact-row,
+.pill-nav, .pill-nav a, .skill-item,
+.level-intern-card, .level-bio {
+  transition: background 280ms ease, border-color 280ms ease,
+              color 280ms ease, box-shadow 280ms ease;
+}
+
+
+/* ─────────────────────────────────────────────
+   PAGE TRANSITIONS
+   ───────────────────────────────────────────── */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Content area enters on every section swap (restarted via the .page-enter class) */
+.main-content.page-enter {
+  animation: pageEnter 0.3s ease forwards;
+}
+
+/* Fade out only the content area before each swap — not the whole card.
+   JS adds .fade-out before the request fires and removes it in afterSwap. */
+.main-content {
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.main-content.fade-out {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Legacy is-leaving kept minimal — no longer applied to .hero-card */
+body.is-leaving .level-section {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+
+/* ─────────────────────────────────────────────
+   UTILITY BAR (portfolio date + docs / resume buttons)
+   ───────────────────────────────────────────── */
+.utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.utility-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.utility-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.utility-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.utility-btn:hover {
+  background: rgba(30, 160, 255, 0.18);
+  border-color: var(--accent);
+}
+
+
+/* ─────────────────────────────────────────────
+   LEVEL 2 COLOUR THEME
+   When Level 2 is active the sidebar panel and its tab
+   use a violet/purple accent so the two levels are
+   visually distinct at a glance.
+
+   --l2-*  mirrors the same semantic slots as --accent-*
+   but with an emerald green base (#10b981).
+
+   Scoping strategy:
+     • #level-panel-2           → panel border, scrollbar, inner elements
+     • body[data-active-level="2"] .level-tab[data-level="2"]
+                                → the active tab border while Lv.2 is open
+   ───────────────────────────────────────────── */
+:root {
+  --l2-accent:        #1ea0ff;
+  --l2-accent-mid:    rgba(30,160,255,0.55);
+  --l2-accent-glow:   rgba(30,160,255,0.16);
+  --l2-accent-soft:   rgba(30,160,255,0.10);
+  --l2-accent-xsoft:  rgba(30,160,255,0.05);
+  --l2-accent-border: rgba(30,160,255,0.28);
+}
+
+/* ── Level 2 panel border + scrollbar ── */
+#level-panel-2 {
+  border-color: var(--l2-accent);
+  scrollbar-color: var(--l2-accent-border) transparent;
+  box-shadow: 0 0 30px rgba(30,160,255,0.07), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+#level-panel-2::-webkit-scrollbar-thumb { background: var(--l2-accent-border); }
+
+/* ── Level 2 tab: active border turns violet ── */
+body[data-active-level="2"] .level-tab[data-level="2"].active {
+  border-color: var(--l2-accent);
+}
+
+/* ── Level 2 panel inner elements ── */
+#level-panel-2 .level-status-pill {
+  border-color: var(--l2-accent-border);
+  background:   var(--l2-accent-soft);
+  color:        var(--l2-accent);
+}
+#level-panel-2 .level-status-pill--previous {
+  border-color: var(--border-soft);
+  background:   var(--surface);
+  color:        var(--muted);
+}
+#level-panel-2 .level-status-pill--future {
+  border-color: var(--border-soft);
+  background:   transparent;
+  color:        var(--faint);
+}
+
+#level-panel-2 .level-tagline         { color: var(--l2-accent); }
+#level-panel-2 .status-label          { color: var(--l2-accent); }
+#level-panel-2 .level-bio             { border-left-color: var(--l2-accent-border); }
+
+#level-panel-2 .level-intern-card {
+  background:   var(--l2-accent-xsoft);
+  border-color: var(--l2-accent-border);
+}
+#level-panel-2 .intern-role           { color: var(--l2-accent); }
+
+#level-panel-2 .skill-item.done {
+  background:   var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+}
+#level-panel-2 .skill-item.done .skill-dot {
+  background: var(--l2-accent);
+  box-shadow: 0 0 5px rgba(30,160,255,0.5);
+}
+
+#level-panel-2 .level-action-btn {
+  background:   var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+  color:        var(--l2-accent);
+}
+#level-panel-2 .level-action-btn:hover {
+  background:   rgba(30,160,255,0.18);
+  border-color: var(--l2-accent);
+}
+
+#level-panel-2 button.level-status-block:hover {
+  border-color: var(--l2-accent-border);
+  background:   var(--l2-accent-xsoft);
+}
+
+/* Level 2 modal box — violet border */
+.level-detail-modal[data-level="2"] .level-detail-modal-box {
+  border-color: var(--l2-accent);
+  box-shadow:
+    0 0 0 1px rgba(30,160,255,0.08),
+    0 0 40px rgba(30,160,255,0.12),
+    0 24px 60px rgba(0,0,0,0.6);
+}
+
+/* ── Level 2 badge on the tab strip ── */
+body[data-active-level="2"] .level-tab[data-level="2"] .level-badge {
+  background:   var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+  color:        var(--l2-accent);
+}
+
+/* ─────────────────────────────────────────────
+   LEVEL 2 CONTENT AREA THEMING
+   When Level 2 is the active level, retheme
+   everything inside #main-content to violet so
+   the hero card matches the sidebar panel.
+   ───────────────────────────────────────────── */
+
+/* Hero card border glow */
+body[data-active-level="2"] .hero-card {
+  border-color: var(--l2-accent);
+  box-shadow:
+    0 0 0 1px rgba(30,160,255,0.07),
+    0 0 40px rgba(30,160,255,0.09),
+    0 24px 64px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+body[data-active-level="2"] .hero-card::before {
+  background: linear-gradient(90deg, transparent, rgba(30,160,255,0.40), transparent);
+}
+
+/* Pill nav active tab */
+body[data-active-level="2"] .pill-nav a.active {
+  background: var(--l2-accent);
+}
+
+/* Profile circle border */
+body[data-active-level="2"] .profile-circle {
+  border-color: var(--l2-accent);
+  box-shadow: 0 0 0 3px var(--l2-accent-glow);
+}
+body[data-active-level="2"] .profile-circle .profile-initials { color: var(--l2-accent); }
+body[data-active-level="2"] .profile-role                     { color: var(--l2-accent); }
+
+/* About cards */
+body[data-active-level="2"] .about-card:hover {
+  border-color: var(--l2-accent-border);
+  background:   var(--l2-accent-xsoft);
+}
+body[data-active-level="2"] .about-card-icon {
+  background:   var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+  color:        var(--l2-accent);
+}
+body[data-active-level="2"] .about-card-label   { color: var(--l2-accent); }
+body[data-active-level="2"] .about-card-subtitle { color: var(--l2-accent); }
+
+/* Milestones */
+body[data-active-level="2"] .level-milestone-period { color: var(--l2-accent); }
+
+/* Project cards (level-2 stripe is already #ff6b6b from earlier — keep
+   that; only retheme the shared accent-coloured elements) */
+body[data-active-level="2"] .project-card:hover {
+  border-color: var(--l2-accent);
+  background:   var(--l2-accent-xsoft);
+  box-shadow:   0 4px 12px rgba(30,160,255,0.08);
+}
+body[data-active-level="2"] .project-status.live {
+  background:   rgba(30,160,255,0.12);
+  color:        var(--l2-accent);
+  border-color: rgba(30,160,255,0.3);
+}
+body[data-active-level="2"] .tech-tag {
+  background:   rgba(30,160,255,0.08);
+  color:        var(--l2-accent);
+  border-color: rgba(30,160,255,0.2);
+}
+body[data-active-level="2"] .project-action-btn:hover {
+  border-color: var(--l2-accent-border);
+  color:        var(--l2-accent);
+}
+body[data-active-level="2"] .project-level-badge {
+  border-color: var(--l2-accent-border);
+  background:   rgba(30,160,255,0.12);
+  color:        var(--l2-accent);
+}
+
+/* Contact rows */
+body[data-active-level="2"] .contact-row:hover {
+  border-color: var(--l2-accent);
+  background:   var(--l2-accent-xsoft);
+}
+body[data-active-level="2"] .contact-icon { color: var(--l2-accent); }
+
+/* Section divider line */
+body[data-active-level="2"] .hero-card.has-content .section-divider {
+  background: linear-gradient(90deg, transparent, rgba(30,160,255,0.18), transparent);
+}
+
+/* Scrollbar in main content */
+body[data-active-level="2"] .main-content {
+  scrollbar-color: var(--l2-accent-border) transparent;
+}
+body[data-active-level="2"] .main-content::-webkit-scrollbar-thumb {
+  background: var(--l2-accent-border);
+}
+
+body[data-active-level="2"] .hero-corner-actions .utility-btn {
+  background:   var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+  color:        var(--l2-accent);
+}
+body[data-active-level="2"] .hero-corner-actions .utility-btn:hover {
+  background:   var(--l2-accent-glow);
+  border-color: var(--l2-accent);
+  color:        var(--l2-accent);
+}
+
+/* Light mode — deeper blue for content area too */
+body.light[data-active-level="2"] .hero-card {
+  border-color: var(--l2-accent);
+  box-shadow:
+    0 0 0 1px rgba(15,127,212,0.09),
+    0 4px 24px rgba(0,0,0,0.09),
+    0 12px 40px rgba(0,0,0,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.85);
+}
+body.light[data-active-level="2"] .hero-card::before {
+  background: linear-gradient(90deg, transparent, rgba(15,127,212,0.25), transparent);
+}
+
+/* Light mode overrides for Level 2 blue */
+body.light {
+  --l2-accent:        #0f7fd4;
+  --l2-accent-mid:    rgba(15,127,212,0.55);
+  --l2-accent-glow:   rgba(15,127,212,0.12);
+  --l2-accent-soft:   rgba(15,127,212,0.08);
+  --l2-accent-xsoft:  rgba(15,127,212,0.04);
+  --l2-accent-border: rgba(15,127,212,0.24);
+}
+body.light #level-panel-2 {
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+
+/* Long skill names wrap inside the narrow sidebar panel instead of
+   being cut off with an ellipsis (e.g. "Django REST Framework"). */
+.level-panel .skill-item {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-overflow: clip;
+}
+
+.level-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.level-milestone {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.level-milestone-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.level-milestone-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.level-milestone-period {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.level-milestone-summary {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.level-milestone-highlights {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.level-highlight {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.project-level-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: rgba(30, 160, 255, 0.08);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.about-card-subtitle {
+  margin: -2px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+
+/* ─────────────────────────────────────────────
+   LEVEL PANEL — "Current" pinned button
+   ───────────────────────────────────────────── */
+.level-panel-current-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  transition: background 160ms ease, border-color 160ms ease;
+  z-index: 2;
+}
+.level-panel-current-btn:hover {
+  background: rgba(30,160,255,0.18);
+  border-color: var(--accent);
+}
+.level-panel-current-btn--previous {
+  background: var(--surface);
+  border-color: var(--border-soft);
+  color: var(--muted);
+}
+.level-panel-current-btn--future {
+  background: transparent;
+  border-color: var(--border-soft);
+  color: var(--faint);
+}
+
+
+/* ─────────────────────────────────────────────
+   LEVEL PANEL — STATUS BLOCK AS MODAL TRIGGER
+   ───────────────────────────────────────────── */
+.level-status-block {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+/* When used as a button trigger */
+button.level-status-block {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 32px 13px 11px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+  font-family: inherit;
+  color: inherit;
+  position: relative;
+}
+button.level-status-block:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-xsoft);
+}
+/* Small "expand" hint icon */
+button.level-status-block::after {
+  content: '\f065'; /* fa-expand */
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 11px;
+  color: var(--faint);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────────
+   LEVEL DETAIL MODAL
+   ───────────────────────────────────────────── */
+.level-detail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.60);
+  backdrop-filter: blur(4px);
+  padding: 20px;
+  animation: modalBackdropIn 0.2s ease;
+}
+.level-detail-modal[hidden] { display: none; }
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.level-detail-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 0 0 1px rgba(30,160,255,0.08),
+    0 0 40px rgba(30,160,255,0.12),
+    0 24px 60px rgba(0,0,0,0.6);
+  animation: modalBoxIn 0.22s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-border) transparent;
+}
+.level-detail-modal-box::-webkit-scrollbar       { width: 3px; }
+.level-detail-modal-box::-webkit-scrollbar-thumb { background: var(--accent-border); border-radius: 3px; }
+
+@keyframes modalBoxIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.level-detail-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.level-detail-modal-close:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.ldm-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  padding-right: 36px; /* avoid overlap with close btn */
+}
+
+.ldm-meta {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ldm-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ldm-bio {
+  margin: 0;
+}
+
+.ldm-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ldm-highlights .level-highlight {
+  margin-top: 0;
+}
+
+.ldm-intern {
+  margin: 0;
+}
+
+/* Light mode adjustments */
+body.light .level-detail-modal {
+  background: rgba(0,0,0,0.35);
+}
+body.light .level-detail-modal-box {
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px rgba(26,143,223,0.09),
+    0 4px 24px rgba(0,0,0,0.12),
+    0 16px 48px rgba(0,0,0,0.10);
+}
+
+
+/* ─────────────────────────────────────────────
+   RESUME PAGE
+   ───────────────────────────────────────────── */
+.resume-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.resume-page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.resume-page-header .section-title { margin: 0; }
+.resume-page-header .section-sub   { margin: 0; }
+
+.resume-download-btn {
+  margin-left: auto;
+}
+
+.resume-viewer-wrap {
+  flex: 1;
+  min-height: 70vh;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.resume-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 70vh;
+  border: none;
+  display: block;
+  background: #fff;
+}
+
+/* Hide name/tagline/nav when resume is active — same as documents */
+body[data-active-section="resume"] .name,
+body[data-active-section="resume"] .tagline,
+body[data-active-section="resume"] .pill-nav,
+body[data-active-section="resume"] .section-divider { display: none; }
+
+body[data-active-section="resume"] .docs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px auto 0;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+body[data-active-section="resume"] .docs-back-btn:hover {
+  background: rgba(30,160,255,0.18);
+  border-color: var(--accent);
+}
+body[data-active-section="resume"] .hero-card .hero-spacer,
+body[data-active-section="resume"] .hero-card .hero-spacer-bottom {
+  flex-grow: 0; max-height: 0;
+}
+
+/* Level 2 */
+body[data-active-level="2"][data-active-section="resume"] .docs-back-btn {
+  background: var(--l2-accent-soft); border-color: var(--l2-accent-border); color: var(--l2-accent);
+}
+body[data-active-level="2"][data-active-section="resume"] .docs-back-btn:hover {
+  background: var(--l2-accent-glow); border-color: var(--l2-accent);
+}
+body[data-active-level="2"] .resume-viewer-wrap { border-color: var(--l2-accent-border); }
+
+/* ─────────────────────────────────────────────
+   DOCUMENTS PAGE — header collapses to back btn
+   ───────────────────────────────────────────── */
+
+/* Default: always hidden */
+.docs-back-btn {
+  display: none;
+}
+
+body[data-active-section="documents"] .name,
+body[data-active-section="documents"] .tagline,
+body[data-active-section="documents"] .pill-nav,
+body[data-active-section="documents"] .section-divider {
+  display: none;
+}
+
+body[data-active-section="documents"] .docs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px auto 0;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+body[data-active-section="documents"] .docs-back-btn:hover {
+  background: rgba(30,160,255,0.18);
+  border-color: var(--accent);
+}
+
+/* Keep hero-spacer collapsed on docs page */
+body[data-active-section="documents"] .hero-card .hero-spacer,
+body[data-active-section="documents"] .hero-card .hero-spacer-bottom {
+  flex-grow: 0;
+  max-height: 0;
+}
+
+/* Level 2 emerald back button */
+body[data-active-level="2"][data-active-section="documents"] .docs-back-btn {
+  background:   var(--l2-accent-soft);
+  border-color: var(--l2-accent-border);
+  color:        var(--l2-accent);
+}
+body[data-active-level="2"][data-active-section="documents"] .docs-back-btn:hover {
+  background:   var(--l2-accent-glow);
+  border-color: var(--l2-accent);
+}
+.docs-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  text-align: left;
+  width: 100%;
+}
+
+.docs-page-header { text-align: center; }
+
+.docs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.docs-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  .docs-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.doc-card:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-xsoft);
+  transform: translateY(-1px);
+}
+
+.doc-card-icon {
+  font-size: 22px;
+  color: var(--accent);
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+
+/* Top row: icon + info side by side */
+.doc-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doc-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.doc-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-card-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.doc-card-ext {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.doc-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-card-source {
+  font-size: 11px;
+  color: var(--faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Bottom row: buttons span full width */
+.doc-card-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--muted);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.doc-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.doc-btn--view {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.doc-btn--view:hover {
+  background: rgba(30,160,255,0.18);
+  border-color: var(--accent);
+}
+
+.docs-empty {
+  font-size: 14px;
+  color: var(--faint);
+  margin: 0;
+}
+
+/* ── PDF viewer ──────────────────────────────── */
+.doc-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: lightboxIn 0.2s ease;
+}
+.doc-viewer[hidden] { display: none; }
+
+.doc-viewer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(5px);
+  cursor: zoom-out;
+}
+
+.doc-viewer-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  height: 90vh;
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(30,160,255,0.15), 0 24px 64px rgba(0,0,0,0.6);
+  animation: lightboxImgIn 0.25s ease;
+}
+
+.doc-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+
+.doc-viewer-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.doc-viewer-close {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.doc-viewer-close:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.doc-viewer-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* Level 2 emerald overrides for doc page */
+body[data-active-level="2"] .docs-section-title { color: var(--l2-accent); }
+body[data-active-level="2"] .doc-card:hover      { border-color: var(--l2-accent-border); background: var(--l2-accent-xsoft); }
+body[data-active-level="2"] .doc-card-icon       { color: var(--l2-accent); }
+body[data-active-level="2"] .doc-btn--view       { background: var(--l2-accent-soft); border-color: var(--l2-accent-border); color: var(--l2-accent); }
+body[data-active-level="2"] .doc-btn--view:hover { background: var(--l2-accent-glow); border-color: var(--l2-accent); }
+body[data-active-level="2"] .doc-btn:hover       { border-color: var(--l2-accent-border); color: var(--l2-accent); }
+body[data-active-level="2"] .doc-viewer-box      { border-color: var(--l2-accent); box-shadow: 0 0 40px rgba(30,160,255,0.15), 0 24px 64px rgba(0,0,0,0.6); }
+   ───────────────────────────────────────────── */
+.profile-circle--zoomable {
+  cursor: zoom-in;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.profile-circle--zoomable:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 4px var(--accent-glow), 0 0 20px var(--accent-glow);
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: lightboxIn 0.2s ease;
+}
+.photo-lightbox[hidden] { display: none; }
+
+@keyframes lightboxIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.photo-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+}
+
+.photo-lightbox-content {
+  position: relative;
+  z-index: 1;
+  max-width: min(480px, 90vw);
+  max-height: 90vh;
+  animation: lightboxImgIn 0.25s ease;
+}
+@keyframes lightboxImgIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.photo-lightbox-content img {
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-glow), 0 24px 64px rgba(0,0,0,0.7);
+  display: block;
+}
+
+.photo-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  z-index: 2;
+}
+.photo-lightbox-close:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Level 2 lightbox — emerald border */
+body[data-active-level="2"] .photo-lightbox-content img {
+  border-color: var(--l2-accent);
+  box-shadow: 0 0 0 1px var(--l2-accent-glow), 0 24px 64px rgba(0,0,0,0.7);
+}
+body[data-active-level="2"] .profile-circle--zoomable:hover {
+  box-shadow: 0 0 0 4px var(--l2-accent-glow), 0 0 20px var(--l2-accent-glow);
+}
+   ───────────────────────────────────────────── */
+
+/* Current level tab (most advanced level achieved) */
+.level-tab.current-level {
+  position: relative;
+}
+.level-tab.current-level::after {
+  content: '★';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 10px;
+  color: var(--accent);
+  background: rgba(30,160,255,0.15);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-border);
+}
+
+.level-tab.current-level .level-badge {
+  background: rgba(30,160,255,0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Previous level tab (levels below current) */
+.level-tab.previous-level {
+  opacity: 0.85;
+}
+.level-tab.previous-level .level-badge {
+  background: var(--surface);
+  border-color: var(--border-soft);
+  color: var(--muted);
+}
+.level-tab.previous-level .level-tab-label {
+  color: var(--faint);
+}
+
+/* Locked future level */
+.level-tab:nth-child(3) .level-badge {
+  background: var(--surface);
+  color: var(--faint);
+  border-color: var(--border-soft);
+}
+
+/* Current level is locked (Level 3) */
+.level-tab.current-level:nth-child(3) .level-badge {
+  background: rgba(62,207,142,0.15);
+  border-color: rgba(62,207,142,0.3);
+  color: var(--live);
+}
+
+/* Active tab styling overrides */
+.level-tab.active.current-level {
+  background: rgba(28, 31, 38, 0.98);
+  border-color: var(--accent);
+  color: #fff;
+}
+.level-tab.active.previous-level {
+  background: rgba(28, 31, 38, 0.96);
+  border-color: var(--accent-mid);
+  color: #fff;
+}
+
+
+/* ─────────────────────────────────────────────
+   LEVEL DESCRIPTION COMPONENT
+   ───────────────────────────────────────────── */
+.level-description-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.level-description-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.level-description-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.level-description-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.level-badge-number {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.level-badge-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.level-description-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.level-status-indicator {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.level-status-indicator.current {
+  background: rgba(30,160,255,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(30,160,255,0.3);
+}
+
+.level-status-indicator.completed {
+  background: rgba(62,207,142,0.12);
+  color: var(--live);
+  border: 1px solid rgba(62,207,142,0.3);
+}
+
+.level-status-indicator.future,
+.level-status-indicator:not(.current):not(.completed) {
+  background: var(--surface-hover);
+  color: var(--muted);
+  border: 1px solid var(--border-soft);
+}
+
+.level-description-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.level-tagline {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.6;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.level-section-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.level-description-body p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.level-goals {
+  background: var(--accent-xsoft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.level-goals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.level-goal-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.level-goal-item i {
+  color: var(--accent);
+  font-size: 12px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.level-skills-focus {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.skills-focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.skill-focus-tag {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 16px;
+  background: rgba(30,160,255,0.08);
+  color: var(--accent);
+  border: 1px solid rgba(30,160,255,0.2);
+  font-weight: 500;
+}
+
+/* ── Level description card — Level 2 emerald overrides ── */
+body[data-active-level="2"] .level-description-card:hover {
+  border-color: var(--l2-accent-border);
+}
+body[data-active-level="2"] .level-badge-number {
+  background:   var(--l2-accent-soft);
+  color:        var(--l2-accent);
+  border-color: var(--l2-accent-border);
+}
+body[data-active-level="2"] .level-status-indicator.current {
+  background:   rgba(30,160,255,0.12);
+  color:        var(--l2-accent);
+  border-color: rgba(30,160,255,0.3);
+}
+body[data-active-level="2"] .level-section-title { color: var(--l2-accent); }
+body[data-active-level="2"] .level-goals {
+  background:   var(--l2-accent-xsoft);
+  border-color: var(--l2-accent-border);
+}
+body[data-active-level="2"] .level-goal-item i  { color: var(--l2-accent); }
+body[data-active-level="2"] .skill-focus-tag {
+  background:   rgba(30,160,255,0.08);
+  color:        var(--l2-accent);
+  border-color: rgba(30,160,255,0.2);
+}
+
+/* Level descriptions grid layout */
+.level-descriptions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .level-descriptions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  }
+}
