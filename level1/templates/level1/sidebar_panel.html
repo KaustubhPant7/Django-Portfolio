@@ -1,0 +1,95 @@
+{% with profile=level1_profile %}
+<div class="level-header">
+  <span class="level-status-pill level-status-pill--{{ profile.status|lower }}">{{ profile.status }}</span>
+  <div>
+    <h2 class="level-title">{{ profile.title }}</h2>
+    <p class="level-desc">Updated: {{ profile.updated_date }}</p>
+  </div>
+</div>
+
+<!-- Sidebar content blocks — click to open detail modal -->
+<button class="level-status-block level-status-modal-trigger" type="button" aria-haspopup="dialog" aria-label="View level details">
+  {% for block in level1_sidebar_contents %}
+    {% if block.icon_class or block.title or block.subtitle or block.tag %}
+      <!-- Card-style block -->
+      <div class="level-intern-card">
+        <div class="intern-card-top">
+          {% if block.icon_class %}
+            <i class="intern-icon {{ block.icon_class }}" aria-hidden="true"></i>
+          {% endif %}
+          <div>
+            {% if block.title %}
+              <p class="intern-company">{{ block.title }}</p>
+            {% endif %}
+            {% if block.subtitle %}
+              <p class="intern-role">{{ block.subtitle }}</p>
+            {% endif %}
+          </div>
+          {% if block.tag %}
+            <span class="intern-badge intern-badge--{{ block.tag_style }}">{{ block.tag }}</span>
+          {% endif %}
+        </div>
+        {% if block.description %}
+          <p class="intern-note">{{ block.description }}</p>
+        {% endif %}
+      </div>
+    {% else %}
+      <!-- Plain bio paragraph -->
+      <p class="level-bio">{{ block.description }}</p>
+    {% endif %}
+  {% endfor %}
+</button>
+
+<!-- Level detail modal -->
+<div class="level-detail-modal" id="level-detail-modal" role="dialog" aria-modal="true" aria-labelledby="ldm-title-1" hidden>
+  <div class="level-detail-modal-box">
+    <button class="level-detail-modal-close" type="button" aria-label="Close">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <h2 class="ldm-title" id="ldm-title-1">{{ profile.title }}</h2>
+    <p class="ldm-meta">Updated: {{ profile.updated_date }}</p>
+
+    <div class="ldm-status-row">
+      <span class="status-dot{% if profile.status == 'Current' %} status-dot--active{% else %} status-dot--muted{% endif %}"></span>
+      <span class="status-label">{{ profile.status }}</span>
+    </div>
+
+    {% for block in level1_sidebar_contents %}
+      {% if block.icon_class or block.title or block.subtitle or block.tag %}
+        <div class="level-intern-card ldm-intern">
+          <div class="intern-card-top">
+            {% if block.icon_class %}
+              <i class="intern-icon {{ block.icon_class }}" aria-hidden="true"></i>
+            {% endif %}
+            <div>
+              {% if block.title %}
+                <p class="intern-company">{{ block.title }}</p>
+              {% endif %}
+              {% if block.subtitle %}
+                <p class="intern-role">{{ block.subtitle }}</p>
+              {% endif %}
+            </div>
+            {% if block.tag %}
+              <span class="intern-badge intern-badge--{{ block.tag_style }}">{{ block.tag }}</span>
+            {% endif %}
+          </div>
+          {% if block.description %}
+            <p class="intern-note">{{ block.description }}</p>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="level-bio ldm-bio">{{ block.description }}</p>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Skills -->
+<div class="skill-grid">
+  {% for skill in level1_skills %}
+    <div class="skill-item done">
+      <span class="skill-dot"></span>{{ skill.name }}
+    </div>
+  {% endfor %}
+</div>
+{% endwith %}

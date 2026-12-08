@@ -1,0 +1,42 @@
+<section class="level-section" aria-label="Skill level progression"
+         data-level-1-tagline="{{ level1_profile.hero_tagline|default:'' }}"
+         data-level-2-tagline="{{ level2_profile.hero_tagline|default:'' }}">
+
+  <!-- Vertical tab strip -->
+  <div class="level-tabs" role="tablist" aria-label="Skill levels">
+    <button class="level-tab{% if active_level == 1 %} active{% endif %}{% if level_state.current_level == 1 %} current-level{% elif level_state.previous_level == 1 %} previous-level{% endif %}" type="button" role="tab" aria-selected="{% if active_level == 1 %}true{% else %}false{% endif %}" aria-controls="level-panel-1" id="level-tab-1" data-level="1" hx-get="{% url 'level' 1 %}" hx-target="#level-panel-1" hx-swap="innerHTML" hx-push-url="true">
+      <span class="level-badge">Lv.1</span>
+      <span class="level-tab-label">
+        {% if level_state.current_level == 1 %}Current{% elif level_state.previous_level == 1 %}Previous{% else %}Level 1{% endif %}
+      </span>
+    </button>
+    <button class="level-tab{% if active_level == 2 %} active{% endif %}{% if level_state.current_level == 2 %} current-level{% elif level_state.previous_level == 2 %} previous-level{% endif %}" type="button" role="tab" aria-selected="{% if active_level == 2 %}true{% else %}false{% endif %}" aria-controls="level-panel-2" id="level-tab-2" data-level="2" hx-get="{% url 'level' 2 %}" hx-target="#level-panel-2" hx-swap="innerHTML" hx-push-url="true">
+      <span class="level-badge">Lv.2</span>
+      <span class="level-tab-label">
+        {% if level_state.current_level == 2 %}Current{% elif level_state.previous_level == 2 %}Previous{% else %}Next Up{% endif %}
+      </span>
+    </button>
+    <button class="level-tab{% if active_level == 3 %} active{% endif %}{% if level_state.current_level == 3 %} current-level{% endif %}" type="button" role="tab" aria-selected="false" aria-controls="level-panel-3" id="level-tab-3" data-level="3" aria-label="Level 3 — locked">
+      <span class="level-badge">Lv.3</span>
+      <span class="level-tab-label">
+        {% if level_state.current_level == 3 %}Current{% else %}Future <i class="fa-solid fa-lock" aria-hidden="true"></i>{% endif %}
+      </span>
+    </button>
+  </div>
+
+  <!-- Panel 1: Current level -->
+  <div class="level-panel{% if active_level == 1 %} active{% endif %}" id="level-panel-1" role="tabpanel" aria-labelledby="level-tab-1"{% if active_level != 1 %} hidden{% endif %}>
+    {% include "level1/sidebar_panel.html" %}
+  </div>
+
+  <!-- Panel 2: Next level (full content lives in the level2 app) -->
+  <div class="level-panel{% if active_level == 2 %} active{% endif %}" id="level-panel-2" role="tabpanel" aria-labelledby="level-tab-2"{% if active_level != 2 %} hidden{% endif %}>
+    {% include "level2/sidebar_panel.html" %}
+  </div>
+
+  <!-- Panel 3: Future (locked) -->
+  <div class="level-panel blurred" id="level-panel-3" role="tabpanel" aria-labelledby="level-tab-3" aria-hidden="true" hidden>
+    {% include "partials/level_panel_future.html" %}
+  </div>
+
+</section>

@@ -1,0 +1,43 @@
+<div class="resume-layout">
+
+  <div class="resume-page-header">
+    <h2 class="section-title">Resume</h2>
+    {% if resume %}
+      <p class="section-sub">Updated {{ resume.updated_at|date:"d M Y" }}</p>
+      {% if resume.download_url %}
+        <a class="doc-btn doc-btn--view resume-download-btn"
+           href="{{ resume.download_url }}" target="_blank" rel="noopener">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Download PDF
+        </a>
+      {% endif %}
+    {% else %}
+      <p class="section-sub">No resume uploaded yet — add one in the admin.</p>
+    {% endif %}
+  </div>
+
+  {% if resume %}
+    <div class="resume-viewer-wrap">
+      {% if resume.storage_type == "drive" and resume.view_url %}
+        <!-- Google Drive embed — renders in every browser with no X-Frame-Options issues -->
+        <iframe
+          class="resume-frame"
+          src="{{ resume.view_url }}"
+          title="Resume PDF"
+          aria-label="Resume PDF viewer"
+          allow="autoplay">
+        </iframe>
+      {% elif resume.storage_type == "local" and resume.file %}
+        <!-- Local file — served inline via Django view -->
+        <iframe
+          class="resume-frame"
+          src="{% url 'serve_resume_pdf' %}"
+          title="Resume PDF"
+          aria-label="Resume PDF viewer">
+        </iframe>
+      {% else %}
+        <p class="docs-empty">Resume file not configured correctly — check the admin.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+</div>

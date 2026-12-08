@@ -1,0 +1,10 @@
+<h2 class="section-title">Projects</h2>
+<p class="section-sub">A selection of things I've built.</p>
+
+<div class="projects-grid">
+  {% for project in projects %}
+    {% include "core/partials/project_card.html" with project=project %}
+  {% empty %}
+    <p class="section-sub">No projects yet — check back soon.</p>
+  {% endfor %}
+</div>

@@ -1,0 +1,54 @@
+<header class="hero-header">
+  <!-- Top-right corner: Docs + Resume buttons + theme toggle -->
+  <div class="hero-corner-actions">
+    <a class="utility-btn"
+       href="{% url 'documents' %}"
+       data-section="documents"
+       hx-get="{% url 'documents' %}"
+       hx-target="#main-content"
+       hx-swap="innerHTML swap:150ms"
+       hx-push-url="true">
+      <i class="fa-solid fa-book-open" aria-hidden="true"></i> Docs
+    </a>
+    {% if site.resume_url %}
+      <a class="utility-btn"
+         href="{% url 'resume' %}"
+         data-section="resume"
+         hx-get="{% url 'resume' %}"
+         hx-target="#main-content"
+         hx-swap="innerHTML swap:150ms"
+         hx-push-url="true">
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Resume
+      </a>
+    {% endif %}
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light / dark mode">
+      <i class="fa-solid fa-sun" id="theme-icon-sun" aria-hidden="true"></i>
+      <i class="fa-solid fa-moon" id="theme-icon-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- Shown only when Documents page is active -->
+  <a class="docs-back-btn"
+     href="{% url 'home' %}"
+     data-section="home"
+     hx-get="{% url 'home' %}"
+     hx-target="#main-content"
+     hx-swap="innerHTML swap:150ms"
+     hx-push-url="true"
+     aria-label="Back to portfolio">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Home
+  </a>
+
+  <h1 class="name">{{ site.owner_name }}</h1>
+  <p class="tagline">{{ site.tagline }}</p>
+
+  {% include "partials/utility_bar.html" %}
+
+  <!-- Pill nav: real URLs, swapped into #main-content via HTMX -->
+  <nav class="pill-nav" aria-label="Primary navigation">
+    <a href="{% url 'home' %}" data-section="home" class="{% if active_section == 'home' %}active{% endif %}" aria-current="{% if active_section == 'home' %}page{% else %}false{% endif %}" hx-get="{% url 'home' %}" hx-target="#main-content" hx-swap="innerHTML swap:150ms" hx-push-url="true">Home</a>
+    <a href="{% url 'about' %}" data-section="about" class="{% if active_section == 'about' %}active{% endif %}" aria-current="{% if active_section == 'about' %}page{% else %}false{% endif %}" hx-get="{% url 'about' %}" hx-target="#main-content" hx-swap="innerHTML swap:150ms" hx-push-url="true">About</a>
+    <a href="{% url 'projects' %}" data-section="projects" class="{% if active_section == 'projects' %}active{% endif %}" aria-current="{% if active_section == 'projects' %}page{% else %}false{% endif %}" hx-get="{% url 'projects' %}" hx-target="#main-content" hx-swap="innerHTML swap:150ms" hx-push-url="true">Projects</a>
+    <a href="{% url 'contact' %}" data-section="contact" class="{% if active_section == 'contact' %}active{% endif %}" aria-current="{% if active_section == 'contact' %}page{% else %}false{% endif %}" hx-get="{% url 'contact' %}" hx-target="#main-content" hx-swap="innerHTML swap:150ms" hx-push-url="true">Contact</a>
+  </nav>
+</header>

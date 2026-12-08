@@ -1,0 +1,93 @@
+<div class="docs-layout">
+
+  <div class="docs-page-header">
+    <h2 class="section-title">Documents</h2>
+    <p class="section-sub">Certificates, cheatsheets and reference materials.</p>
+  </div>
+
+  {% for sec in doc_sections %}
+    <section class="docs-section">
+      <h3 class="docs-section-title">
+        <i class="{{ sec.icon_class }}" aria-hidden="true"></i>
+        {{ sec.name }}
+      </h3>
+      <div class="docs-grid">
+        {% for doc in sec.documents.all %}
+          <div class="doc-card">
+            <div class="doc-card-top">
+              <div class="doc-card-icon">
+                {% if doc.is_pdf %}
+                  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                {% else %}
+                  <i class="fa-solid fa-file" aria-hidden="true"></i>
+                {% endif %}
+              </div>
+              <div class="doc-card-info">
+                <p class="doc-card-title">{{ doc.title }}</p>
+                {% if doc.description %}
+                  <p class="doc-card-desc">{{ doc.description }}</p>
+                {% endif %}
+                <div class="doc-card-meta">
+                  <span class="doc-card-ext">{{ doc.file_extension }}</span>
+                  {% if doc.storage_type == "drive" %}
+                    <span class="doc-card-source">
+                      <i class="fa-brands fa-google-drive" aria-hidden="true"></i> Drive
+                    </span>
+                  {% else %}
+                    <span class="doc-card-source">
+                      <i class="fa-solid fa-server" aria-hidden="true"></i> Local
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            <div class="doc-card-actions">
+              {% if doc.is_pdf %}
+                {% if doc.storage_type == "drive" and doc.view_url %}
+                  <button class="doc-btn doc-btn--view" type="button"
+                          onclick="openDocViewer('{{ doc.view_url }}', '{{ doc.title|escapejs }}', '{{ doc.download_url }}')">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i> View
+                  </button>
+                {% elif doc.storage_type == "local" %}
+                  <button class="doc-btn doc-btn--view" type="button"
+                          onclick="openDocViewer('{% url 'serve_pdf' doc.pk %}', '{{ doc.title|escapejs }}', '{{ doc.download_url }}')">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i> View
+                  </button>
+                {% endif %}
+              {% endif %}
+              {% if doc.download_url %}
+                <a class="doc-btn doc-btn--download" href="{{ doc.download_url }}" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-download" aria-hidden="true"></i> Download
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% empty %}
+          <p class="docs-empty">No documents yet — add some in the admin.</p>
+        {% endfor %}
+      </div>
+    </section>
+  {% empty %}
+    <p class="docs-empty">No sections yet — add Document Sections in the admin first.</p>
+  {% endfor %}
+
+</div>
+
+<!-- ── PDF viewer lightbox ─────────────────────────────────────── -->
+<div class="doc-viewer" id="doc-viewer" hidden aria-modal="true" role="dialog">
+  <div class="doc-viewer-backdrop" onclick="closeDocViewer()"></div>
+  <div class="doc-viewer-box">
+    <div class="doc-viewer-header">
+      <span class="doc-viewer-title" id="doc-viewer-title"></span>
+      <div class="doc-viewer-actions">
+        <a class="doc-btn doc-btn--download" id="doc-viewer-download" href="#" target="_blank" rel="noopener">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Download
+        </a>
+        <button class="doc-viewer-close" onclick="closeDocViewer()" aria-label="Close viewer">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <iframe class="doc-viewer-frame" id="doc-viewer-frame" src="" title="Document viewer"></iframe>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="about-layout">
+
+  <div class="about-profile-banner">
+    <div class="profile-circle{% if not level2_about_profile.photo %} no-photo{% endif %}{% if level2_about_profile.photo %} profile-circle--zoomable{% endif %}"
+         {% if level2_about_profile.photo %}role="button" tabindex="0" aria-label="View full profile photo"{% endif %}>
+      {% if level2_about_profile.photo %}
+        <img src="{{ level2_about_profile.photo.url }}" alt="{{ level2_about_profile.owner_name }}"
+             onerror="this.style.display='none';this.parentElement.classList.add('no-photo')" />
+      {% else %}
+        <span class="profile-initials">{{ level2_about_profile.initials|default:"KP" }}</span>
+      {% endif %}
+    </div>
+    <div class="about-profile-info">
+      <p class="profile-name">{{ level2_about_profile.owner_name|default:site.owner_name }}</p>
+      <p class="profile-role">{{ level2_about_profile.role|default:level2_profile.title }}</p>
+    </div>
+  </div>
+
+  {% if level2_about_profile.photo %}
+  <!-- Photo lightbox -->
+  <div class="photo-lightbox" id="photo-lightbox-2" hidden aria-modal="true" role="dialog" aria-label="Profile photo">
+    <div class="photo-lightbox-backdrop"></div>
+    <div class="photo-lightbox-content">
+      <button class="photo-lightbox-close" aria-label="Close photo">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <img src="{{ level2_about_profile.photo.url }}" alt="{{ level2_about_profile.owner_name }}" />
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="about-cards">
+    {% for card in level2_about_cards %}
+      <div class="about-card">
+        <div class="about-card-icon"><i class="{{ card.icon_class }}" aria-hidden="true"></i></div>
+        <div class="about-card-text">
+          <h3 class="about-card-label">{{ card.label }}</h3>
+          <p class="about-card-body">{{ card.body|linebreaksbr }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p class="section-sub">No about cards yet — add some in the admin.</p>
+    {% endfor %}
+  </div>
+
+  {% if level2_milestones %}
+    <div class="level-milestones">
+      {% for milestone in level2_milestones %}
+        <div class="level-milestone">
+          <div class="level-milestone-top">
+            <h3 class="level-milestone-title">{{ milestone.title }}</h3>
+            <span class="level-milestone-period">{{ milestone.period_label }}</span>
+          </div>
+          {% if milestone.summary %}
+            <p class="level-milestone-summary">{{ milestone.summary }}</p>
+          {% endif %}
+          {% if milestone.highlights %}
+            <p class="level-milestone-highlights">{{ milestone.highlights|linebreaksbr }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if current_level_desc %}
+    {% include "partials/level_description.html" with level=current_level_desc %}
+  {% endif %}
+
+</div>

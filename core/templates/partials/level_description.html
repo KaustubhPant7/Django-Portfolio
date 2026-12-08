@@ -1,0 +1,62 @@
+<!-- Level Description Component — reusable across all levels -->
+<div class="level-description-card">
+
+  <!-- Header: title + status badge top-right -->
+  <div class="level-description-header">
+    <div class="level-description-badge">
+      <span class="level-badge-number">Lv.{{ level.level_number }}</span>
+      <span class="level-badge-label">{{ level.title }}</span>
+    </div>
+    <span class="level-status-indicator
+      {% if level.status == 'Active' %} current
+      {% elif level.status == 'Completed' %} completed
+      {% else %} future
+      {% endif %}">
+      {% if level.status == 'Active' %}
+        <i class="fa-solid fa-star" aria-hidden="true"></i> Active
+      {% elif level.status == 'Completed' %}
+        <i class="fa-solid fa-check" aria-hidden="true"></i> Completed
+      {% else %}
+        <i class="fa-solid fa-lock" aria-hidden="true"></i> Future
+      {% endif %}
+    </span>
+  </div>
+
+  <div class="level-description-content">
+
+    {% if level.tagline %}
+      <p class="level-tagline">{{ level.tagline }}</p>
+    {% endif %}
+
+    <div class="level-description-body">
+      <h4 class="level-section-title">Description</h4>
+      <p>{{ level.description }}</p>
+    </div>
+
+    {% if level.goals_list %}
+      <div class="level-goals">
+        <h4 class="level-section-title">{{ level.goals_title }}</h4>
+        <ul class="level-goals-list">
+          {% for goal in level.goals_list %}
+            <li class="level-goal-item">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              {{ goal }}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if level.skills_focus %}
+      <div class="level-skills-focus">
+        <h4 class="level-section-title">Skills Focus</h4>
+        <div class="skills-focus-tags">
+          {% for skill in level.skills_focus_list %}
+            <span class="skill-focus-tag">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>

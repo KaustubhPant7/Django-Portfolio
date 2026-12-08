@@ -1,0 +1,13 @@
+<h2 class="section-title">Get in Touch</h2>
+<p class="section-sub">I'd love to hear from you.</p>
+<div class="contact-links">
+  {% for link in contact_links %}
+    <a class="contact-row" href="{{ link.url }}">
+      <span class="contact-icon"><i class="{{ link.icon_class }}" aria-hidden="true"></i></span>
+      <span class="contact-label">{{ link.label }}</span>
+      <span class="contact-value">{{ link.value }}</span>
+    </a>
+  {% empty %}
+    <p class="section-sub">No contact links yet — check back soon.</p>
+  {% endfor %}
+</div>

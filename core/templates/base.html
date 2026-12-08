@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kaustubh Pant — Web Application Developer. Portfolio showcasing projects in HTML, CSS, JavaScript, Python and more." />
+  <meta name="theme-color" content="#16181c" />
+
+  <title>{% block title %}{{ site.site_title }}{% endblock %}</title>
+
+  <!-- Favicon: SVG monogram, no image file needed -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2316181c'/><text x='50' y='68' font-family='system-ui,sans-serif' font-size='58' font-weight='700' fill='%231ea0ff' text-anchor='middle'>K</text></svg>" />
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=30" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  {% block head %}{% endblock %}
+</head>
+
+<body data-active-level="{{ active_level }}" data-active-section="{{ active_section|default:'home' }}">
+
+  <!-- Outer row: [level sidebar | hero card] -->
+  <!-- On mobile this flips to a column: hero on top, level strip on bottom -->
+  <div class="layout">
+
+    <!-- ═══════════════════════════════════════════
+         LEVEL SIDEBAR
+         Shared across levels; content comes from the
+         active level app's panel partial.
+    ═══════════════════════════════════════════ -->
+    <div class="level-sidebar" data-current-level="{{ level_state.current_level }}">
+      {% include "partials/level_tabs.html" %}
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         HERO CARD (main content area)
+         The content area is filled by the child's content block.
+    ═══════════════════════════════════════════ -->
+    <main class="page">
+      <section class="hero-card{% if active_section and active_section != 'home' %} has-content{% endif %}" aria-label="Portfolio hero">
+
+        <!-- Spacer: grows in Home view to vertically centre the header,
+             collapses when .has-content is added on other pages -->
+        <div class="hero-spacer" aria-hidden="true"></div>
+
+        {% include "partials/hero_header.html" %}
+
+        <!-- Divider: invisible on Home, fades in on other pages -->
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <!-- Content area: server-rendered per page, swapped via HTMX -->
+        <div class="main-content" id="main-content" aria-live="polite">{% block content %}{% endblock %}</div>
+
+        <div class="hero-spacer-bottom" aria-hidden="true"></div>
+
+      </section>
+    </main>
+
+  </div><!-- /.layout -->
+
+  <script src="{% static 'js/htmx.min.js' %}"></script>
+  <script src="{% static 'js/script.js' %}?v=14"></script>
+  {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

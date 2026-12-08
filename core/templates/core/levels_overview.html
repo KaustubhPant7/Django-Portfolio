@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Level Progression - {{ site.site_title }}{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Skill Level Progression</h2>
+<p class="section-sub">My journey from foundations to advanced development</p>
+
+<div class="level-descriptions-grid">
+  {% for level in level_descriptions %}
+    {% include "partials/level_description.html" with level=level %}
+  {% empty %}
+    <p class="section-sub">No level descriptions available yet.</p>
+  {% endfor %}
+</div>
+
+<div class="level-progression-note">
+  <div class="progression-note-icon">
+    <i class="fa-solid fa-route" aria-hidden="true"></i>
+  </div>
+  <div class="progression-note-content">
+    <h3>About This Progression System</h3>
+    <p>This portfolio uses a level-based system to showcase my growth as a developer. Each level represents a distinct phase in my learning journey, from mastering fundamentals to tackling complex full-stack applications and beyond.</p>
+    <p>The <strong>Current Level</strong> indicates where I'm actively focusing my efforts, while <strong>Previous Levels</strong> show skills I've already mastered.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+.level-progression-note {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.progression-note-icon {
+  font-size: 24px;
+  color: var(--accent);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.progression-note-content {
+  flex: 1;
+}
+
+.progression-note-content h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.progression-note-content p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.progression-note-content p:last-child {
+  margin-bottom: 0;
+}
+</style>
+{% endblock %}

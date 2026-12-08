@@ -1,0 +1,87 @@
+{% comment %}
+  Reusable project card — include with {% include "core/partials/project_card.html" with project=project %}
+{% endcomment %}
+<div class="pcard" id="pcard-{{ project.pk }}">
+
+  <!-- ── Header: title + status ── -->
+  <div class="pcard-header">
+    <h3 class="pcard-title">{{ project.title }}</h3>
+    <span class="pcard-status pcard-status--{{ project.status_css }}">
+      {% if project.status_label == "Live" %}
+        <i class="fa-solid fa-circle" aria-hidden="true"></i>
+      {% elif project.status_label == "Completed" %}
+        <i class="fa-solid fa-check" aria-hidden="true"></i>
+      {% elif project.status_label == "Work in Progress" %}
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+      {% else %}
+        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+      {% endif %}
+      {{ project.status_label }}
+      {% if project.live_url and project.status_label == "Live" %}
+        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px;margin-left:3px;" aria-hidden="true"></i>
+      {% endif %}
+    </span>
+  </div>
+
+  <!-- ── Image slider ── -->
+  {% with images=project.images.all %}
+  {% if images %}
+    <div class="pcard-slider" data-slider>
+      <div class="pcard-slider-track">
+        {% for img in images %}
+          <div class="pcard-slide">
+            <img src="{{ img.image.url }}" alt="{{ img.caption|default:project.title }}" loading="lazy" />
+          </div>
+        {% endfor %}
+      </div>
+      {% if images|length > 1 %}
+        <button class="pcard-slider-btn pcard-slider-btn--prev" type="button" aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="pcard-slider-btn pcard-slider-btn--next" type="button" aria-label="Next image">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        <div class="pcard-slider-dots">
+          {% for img in images %}
+            <span class="pcard-dot{% if forloop.first %} active{% endif %}"></span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% endwith %}
+
+  <!-- ── Summary ── -->
+  {% if project.summary %}
+    <p class="pcard-summary">{{ project.summary }}</p>
+  {% endif %}
+
+  <!-- ── Tech tags ── -->
+  {% if project.tech_list %}
+    <div class="pcard-tech">
+      {% for tag in project.tech_list %}
+        <span class="tech-tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ── Footer: level badge + links ── -->
+  <div class="pcard-footer">
+    <div class="pcard-links">
+      {% if project.repo_url %}
+        <a class="pcard-btn pcard-btn--github" href="{{ project.repo_url }}" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+        </a>
+      {% endif %}
+      {% if project.live_url %}
+        <a class="pcard-btn pcard-btn--live" href="{{ project.live_url }}" target="_blank" rel="noopener">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live
+        </a>
+      {% endif %}
+    </div>
+    {% if project.level_badge %}
+      <span class="pcard-level-badge">{{ project.level_badge }}</span>
+    {% endif %}
+  </div>
+
+</div>
