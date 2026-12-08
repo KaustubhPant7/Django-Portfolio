@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Kaustubh Pant — Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1f2933;
+    font-size: 10.2pt;
+    line-height: 1.38;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    padding: 11mm 15mm 9mm;
+  }
+
+  /* ── Header ── */
+  header { border-bottom: 2px solid #1f3a5f; padding-bottom: 8px; margin-bottom: 12px; }
+  .name {
+    font-size: 25pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #14243b;
+    margin: 0;
+    line-height: 1.05;
+  }
+  .role {
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: #1f6f8b;
+    margin: 3px 0 7px;
+    letter-spacing: 0.4px;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 16px;
+    font-size: 9.3pt;
+    color: #46535f;
+  }
+  .contact a { color: #1f6f8b; text-decoration: none; }
+  .contact span { white-space: nowrap; }
+
+  /* ── Sections ── */
+  section { margin-bottom: 8px; break-inside: avoid; }
+  h2 {
+    font-size: 9.6pt;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: #1f3a5f;
+    margin: 0 0 5px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #d3dbe4;
+    font-weight: 700;
+  }
+  p { margin: 0 0 4px; }
+  .lead { color: #3b4754; }
+
+  /* ── Experience / education rows ── */
+  .row { margin-bottom: 7px; }
+  .row:last-child { margin-bottom: 0; }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .row-title { font-weight: 700; color: #14243b; font-size: 10.8pt; }
+  .row-date { font-size: 9.1pt; color: #5b6875; white-space: nowrap; }
+  .row-sub { font-size: 9.8pt; color: #1f6f8b; font-weight: 600; margin: 1px 0 2px; }
+  .row-place { font-size: 9.3pt; color: #5b6875; }
+
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin-bottom: 2px; color: #3b4754; }
+
+  /* ── Skills ── */
+  .skills { display: grid; grid-template-columns: 118px 1fr; row-gap: 3px; column-gap: 8px; }
+  .skills dt { font-weight: 600; color: #14243b; font-size: 9.9pt; }
+  .skills dd { margin: 0; color: #3b4754; font-size: 9.9pt; }
+
+  /* ── Roadmap ── */
+  .level { display: flex; gap: 8px; margin-bottom: 3px; }
+  .level-badge {
+    flex: 0 0 auto;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #1f3a5f;
+    background: #eef3f8;
+    border: 1px solid #cfdae6;
+    border-radius: 3px;
+    padding: 1px 6px;
+    height: fit-content;
+    white-space: nowrap;
+  }
+  .level-badge.done { color: #1c6b45; background: #eaf6ef; border-color: #c6e5d4; }
+  .level-text { font-size: 9.6pt; color: #3b4754; }
+  .level-text strong { color: #14243b; }
+
+  .muted { color: #5b6875; font-size: 9.4pt; }
+  .footer-note { margin-top: 8px; font-size: 8.6pt; color: #6b7785; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1 class="name">KAUSTUBH PANT</h1>
+    <div class="role">Full Stack Web Developer</div>
+    <div class="contact">
+      <span>Dhangadhi, Kailali, Nepal</span>
+      <span><a href="tel:+9779764427432">+977 9764427432</a></span>
+      <span><a href="mailto:7kaustubhpant@gmail.com">7kaustubhpant@gmail.com</a></span>
+      <span><a href="https://github.com/KaustubhPant7">github.com/KaustubhPant7</a></span>
+      <span><a href="https://www.linkedin.com/in/kaustubh-pant-58bb42388/">linkedin.com/in/kaustubh-pant-58bb42388</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p class="lead">
+      Computer Science (B.E.) student and full-stack web developer with hands-on experience
+      building and shipping Django applications. Completed a three-month backend development
+      internship at Young Minds Creation Pvt. Ltd., where I built RESTful APIs, designed
+      relational databases, and contributed to production-ready client projects. Comfortable
+      across the stack — HTML, CSS, JavaScript and React on the front end; Django, Django REST
+      Framework, PostgreSQL and Docker on the back end.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="row">
+      <div class="row-head">
+        <span class="row-title">Python Backend Developer Intern</span>
+        <span class="row-date">May 2026 – Aug 2026</span>
+      </div>
+      <div class="row-sub">Young Minds Creation Pvt. Ltd. · Nepal</div>
+      <ul>
+        <li>Developed backend features with Python, Django and Django REST Framework for live client projects.</li>
+        <li>Designed and queried relational databases (PostgreSQL / MySQL), modelling data and building APIs around it.</li>
+        <li>Built and tested RESTful endpoints, including authentication and CRUD flows, following a professional Git workflow.</li>
+        <li>Contributed to production-ready full-stack solutions, translating real requirements into working features.</li>
+        <li>Completed the three-month internship (13 May – 21 Aug 2026), gaining practical industry experience.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row">
+      <div class="row-head">
+        <span class="row-title">B.E. Computer Science</span>
+        <span class="row-date">In progress</span>
+      </div>
+      <div class="row-sub">National Academy of Science and Technology</div>
+      <div class="row-place">Dhangadhi, Kailali, Nepal</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Python, JavaScript, HTML5, CSS3, SQL</dd>
+      <dt>Frameworks</dt><dd>Django, Django REST Framework, Flask, React</dd>
+      <dt>Databases</dt><dd>PostgreSQL, MySQL</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Docker, Figma, VS Code</dd>
+      <dt>Practices</dt><dd>REST API design, authentication, database modelling, responsive web design</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="row">
+      <div class="row-head">
+        <span class="row-title">Developer Portfolio — Django · PostgreSQL · HTMX · JavaScript</span>
+        <span class="row-date">2026</span>
+      </div>
+      <ul>
+        <li>Built a multi-level portfolio web application with Django and PostgreSQL, using HTMX for fast partial-page navigation without a heavy front-end framework.</li>
+        <li>Designed normalized models for profiles, experience, skills, projects, documents and resume, all managed through Django Admin.</li>
+        <li>Implemented server-rendered fragments, session-based level switching, dark/light theming and a responsive, mobile-friendly layout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Learning Roadmap</h2>
+    <div class="level">
+      <span class="level-badge done">Level 1 · Completed</span>
+      <span class="level-text"><strong>Foundations</strong> — HTML, CSS, JavaScript, Git &amp; GitHub, Figma, Python (Flask), MySQL</span>
+    </div>
+    <div class="level">
+      <span class="level-badge">Level 2 · Active</span>
+      <span class="level-text"><strong>Python Backend Developer</strong> — Django, Django REST Framework, React, PostgreSQL, Docker</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Interests</h2>
+    <p class="muted">Gaming, creative coding, and exploring modern web technologies and design trends.</p>
+  </section>
+
+  <div class="footer-note">References and additional project links available on request.</div>
+
+</div>
+</body>
+</html>

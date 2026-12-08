@@ -1,9 +1,10 @@
+import re
+
 from django.db import models
 
 
 def _drive_file_id(url: str) -> str:
     """Extract the file ID from any Google Drive URL format."""
-    import reM
     # https://drive.google.com/file/d/FILE_ID/view  or  /preview  or  /edit
     m = re.search(r"/file/d/([a-zA-Z0-9_-]+)", url)
     if m:

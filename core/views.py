@@ -1,7 +1,7 @@
 import mimetypes
 import os
 
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponseRedirect
 from django.shortcuts import redirect, render
 from django.views.decorators.clickjacking import xframe_options_exempt
 
@@ -48,20 +48,11 @@ def serve_pdf(request, doc_id):
         raise Http404
     if doc.storage_type == "drive":
         # Should never be called for Drive docs, but handle gracefully
-        from django.http import HttpResponseRedirect
         return HttpResponseRedirect(doc.view_url or "/")
     if not doc.file:
         raise Http404
-    file_path = doc.file.path
-    if not os.path.exists(file_path):
-        raise Http404
-    content_type, _ = mimetypes.guess_type(file_path)
-    content_type = content_type or "application/pdf"
-    response = FileResponse(open(file_path, "rb"), content_type=content_type)
-    response["Content-Disposition"] = f'inline; filename="{os.path.basename(file_path)}"'
-    response["X-Content-Type-Options"] = "nosniff"
-    response["Cache-Control"] = "private, max-age=3600"
-    return response
+    content_type, _ = mimetypes.guess_type(doc.file.name)
+    return _inline_file_response(doc.file, content_type or "application/pdf")
 
 
 @xframe_options_exempt
@@ -71,15 +62,24 @@ def serve_resume_pdf(request):
     if not resume_obj:
         raise Http404
     if resume_obj.storage_type == "drive":
-        from django.http import HttpResponseRedirect
         return HttpResponseRedirect(resume_obj.view_url or "/")
     if not resume_obj.file:
         raise Http404
-    file_path = resume_obj.file.path
-    if not os.path.exists(file_path):
-        raise Http404
-    response = FileResponse(open(file_path, "rb"), content_type="application/pdf")
-    response["Content-Disposition"] = f'inline; filename="{os.path.basename(file_path)}"'
+    return _inline_file_response(resume_obj.file, "application/pdf")
+
+
+def _inline_file_response(field_file, content_type="application/pdf"):
+    """Stream a FileField inline, working with local and cloud storage backends."""
+    try:
+        field_file.open("rb")
+    except Exception:
+        # Cloud storage backends (e.g. Cloudinary) may not support streaming;
+        # fall back to their public URL.
+        return HttpResponseRedirect(field_file.url)
+
+    filename = os.path.basename(field_file.name) or "document.pdf"
+    response = FileResponse(field_file, content_type=content_type)
+    response["Content-Disposition"] = f'inline; filename="{filename}"'
     response["X-Content-Type-Options"] = "nosniff"
     response["Cache-Control"] = "private, max-age=3600"
     return response
